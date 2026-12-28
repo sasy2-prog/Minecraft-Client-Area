@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Area Clienti Minecraft Studios — Centrale OAuth2</title>
+  <style>
+    :root {
+      --bg: #090512;
+      --card: #190d2e;
+      --card-2: #22123d;
+      --border: rgba(192, 108, 255, 0.25);
+      --accent: #b84dff;
+      --accent-2: #8b3dff;
+      --text: #f5efff;
+      --muted: #b9a7d6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+
+    body {
+      background: radial-gradient(circle at top, #251047 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, var(--card-2), var(--card));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #000 45%, var(--accent) 100%);
+      box-shadow: 0 0 18px rgba(184, 77, 255, 0.65);
+      flex-shrink: 0;
+    }
+
+    h1 { font-size: 1.25rem; letter-spacing: 0.04em; }
+    .subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 2px; }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    button, .btn {
+      border: 1px solid var(--border);
+      background: #140a26;
+      color: var(--text);
+      padding: 11px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    button:hover, .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent-2), var(--accent));
+      border: none;
+      box-shadow: 0 0 20px rgba(184, 77, 255, 0.45);
+    }
+
+    .btn-full { width: 100%; margin-top: 6px; }
+
+    .section-title { font-size: 1.15rem; margin-bottom: 6px; }
+    .desc { color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
+
+    form { display: none; flex-direction: column; gap: 12px; margin-top: 14px; }
+    form.active { display: flex; }
+
+    input, textarea, select {
+      width: 100%;
+      background: #100720;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    textarea { min-height: 95px; resize: vertical; }
+
+    .status {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: #d8b4fe;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="brand">
+        <div class="avatar"></div>
+        <div>
+          <h1>Area Clienti Minecraft Studios</h1>
+          <div class="subtitle">Centrale di Controllo OAuth2</div>
+        </div>
+      </div>
+
+      <div class="nav">
+        <button type="button" class="btn-primary" data-target="home">🏠 Home</button>
+        <button type="button" data-target="ticket">🎟️ Apri Ticket</button>
+        <button type="button" data-target="staff">📋 Candidatura Staff</button>
+        <button type="button" data-target="review">⭐ Recensiona Staff</button>
+        <button type="button" data-target="code">🎁 Metti Codice</button>
+      </div>
+
+      <button type="button" id="discordLogin" class="btn-primary btn-full">
+        🔐 Login con Discord
+      </button>
+      <div id="userInfo" class="status"></div>
+    </div>
+
+    <div class="card" id="panel-home">
+      <h2 class="section-title">Benvenuto in Area Clienti Minecraft Studios</h2>
+      <p class="desc">Accedi con Discord e usa i pulsanti in alto per aprire un ticket, inviare una candidatura staff, recensire lo staff o riscattare un codice.</p>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Apri ticket</h2>
+      <p class="desc">Vai alla sezione per aprire un ticket di supporto, ordine, report o altro.</p>
+      <form id="form-ticket" data-type="Ticket">
+        <input type="text" name="nick_mc" placeholder="Nickname Minecraft (opzionale)" />
+        <input type="text" name="oggetto" placeholder="Oggetto del ticket" required />
+        <textarea name="messaggio" placeholder="Descrivi il problema o la richiesta..." required></textarea>
+        <button type="submit" class="btn-primary">Invia Ticket</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Candidatura Staff</h2>
+      <p class="desc">Compila il modulo per entrare nello Staff di Minecraft Studios e controlla l'esito dei Founder.</p>
+      <form id="form-staff" data-type="Candidatura Staff">
+        <input type="text" name="ruolo" placeholder="Ruolo richiesto (es. Builder, Helper, Configurator)" required />
+        <input type="text" name="eta" placeholder="Età e disponibilità oraria" required />
+        <textarea name="motivo" placeholder="Perché dovremmo sceglierti?" required></textarea>
+        <button type="submit" class="btn-primary">Invia Candidatura</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Recensiona Staff</h2>
+      <p class="desc">Lascia un feedback sul supporto o sul lavoro svolto dal team.</p>
+      <form id="form-review" data-type="Recensione Staff">
+        <input type="text" name="staffer" placeholder="Nome dello staffer o del team" required />
+        <select name="voto">
+          <option value="⭐⭐⭐⭐⭐ (5/5)">5/5 Stelle</option>
+          <option value="⭐⭐⭐⭐ (4/5)">4/5 Stelle</option>
+          <option value="⭐⭐⭐ (3/5)">3/5 Stelle</option>
+          <option value="⭐⭐ (2/5)">2/5 Stelle</option>
+          <option value="⭐ (1/5)">1/5 Stelle</option>
+        </select>
+        <textarea
