@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Area Clienti Minecraft Studios — Centrale OAuth2</title>
+  <title>Area Clienti Minecraft Studios</title>
   <style>
     :root {
       --bg: #090512;
       --card: #190d2e;
       --card-2: #22123d;
-      --border: rgba(192, 108, 255, 0.25);
+      --border: rgba(192, 108, 255, 0.28);
       --accent: #b84dff;
       --accent-2: #8b3dff;
       --text: #f5efff;
@@ -30,14 +30,14 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
 
     .card {
       background: linear-gradient(180deg, var(--card-2), var(--card));
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 22px;
+      padding: 20px;
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
     }
 
@@ -45,55 +45,60 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .avatar {
-      width: 58px;
-      height: 58px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       background: radial-gradient(circle, #000 45%, var(--accent) 100%);
       box-shadow: 0 0 18px rgba(184, 77, 255, 0.65);
       flex-shrink: 0;
     }
 
-    h1 { font-size: 1.25rem; letter-spacing: 0.04em; }
-    .subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 2px; }
+    h1 { font-size: 1.2rem; }
+    .subtitle { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
 
     .nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
-    button, .btn {
+    button {
       border: 1px solid var(--border);
       background: #140a26;
       color: var(--text);
-      padding: 11px 16px;
+      padding: 10px 14px;
       border-radius: 999px;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       cursor: pointer;
-      transition: 0.15s ease;
+      touch-action: manipulation;
     }
 
-    button:hover, .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
-
-    .btn-primary {
+    button.active, .btn-primary {
       background: linear-gradient(90deg, var(--accent-2), var(--accent));
       border: none;
-      box-shadow: 0 0 20px rgba(184, 77, 255, 0.45);
+      box-shadow: 0 0 16px rgba(184, 77, 255, 0.4);
     }
 
-    .btn-full { width: 100%; margin-top: 6px; }
+    .btn-full { width: 100%; }
 
-    .section-title { font-size: 1.15rem; margin-bottom: 6px; }
-    .desc { color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
+    .section-title { font-size: 1.12rem; margin-bottom: 6px; }
+    .desc { color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
 
-    form { display: none; flex-direction: column; gap: 12px; margin-top: 14px; }
-    form.active { display: flex; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
 
     input, textarea, select {
       width: 100%;
@@ -110,7 +115,7 @@
     .status {
       margin-top: 10px;
       font-size: 0.88rem;
-      color: #d8b4fe;
+      color: #e9d5ff;
       min-height: 20px;
     }
   </style>
@@ -126,12 +131,12 @@
         </div>
       </div>
 
-      <div class="nav">
-        <button type="button" class="btn-primary" data-target="home">🏠 Home</button>
-        <button type="button" data-target="ticket">🎟️ Apri Ticket</button>
-        <button type="button" data-target="staff">📋 Candidatura Staff</button>
-        <button type="button" data-target="review">⭐ Recensiona Staff</button>
-        <button type="button" data-target="code">🎁 Metti Codice</button>
+      <div class="nav" id="navMenu">
+        <button type="button" data-panel="home" class="active">🏠 Home</button>
+        <button type="button" data-panel="ticket">🎟️ Apri Ticket</button>
+        <button type="button" data-panel="staff">📋 Candidatura Staff</button>
+        <button type="button" data-panel="review">⭐ Recensiona Staff</button>
+        <button type="button" data-panel="code">🎁 Metti Codice</button>
       </div>
 
       <button type="button" id="discordLogin" class="btn-primary btn-full">
@@ -140,134 +145,25 @@
       <div id="userInfo" class="status"></div>
     </div>
 
-    <div class="card" id="panel-home">
+    <div class="card panel active" data-panel-box="home">
       <h2 class="section-title">Benvenuto in Area Clienti Minecraft Studios</h2>
-      <p class="desc">Accedi con Discord e usa i pulsanti in alto per aprire un ticket, inviare una candidatura staff, recensire lo staff o riscattare un codice.</p>
+      <p class="desc">Tocca uno dei pulsanti qui sopra per aprire un ticket, inviare una candidatura staff, recensire lo staff o riscattare un codice.</p>
     </div>
 
-    <div class="card">
-      <h2 class="section-title">Apri ticket</h2>
-      <p class="desc">Vai alla sezione per aprire un ticket di supporto, ordine, report o altro.</p>
-      <form id="form-ticket" data-type="Ticket">
+    <div class="card panel" data-panel-box="ticket">
+      <h2 class="section-title">Apri Ticket</h2>
+      <p class="desc">Compila il modulo per aprire un ticket di supporto, ordine o report.</p>
+      <form data-type="Ticket">
         <input type="text" name="nick_mc" placeholder="Nickname Minecraft (opzionale)" />
         <input type="text" name="oggetto" placeholder="Oggetto del ticket" required />
-        <textarea name="messaggio" placeholder="Descrivi il problema o la richiesta..." required></textarea>
+        <textarea name="messaggio" placeholder="Descrivi il problema..." required></textarea>
         <button type="submit" class="btn-primary">Invia Ticket</button>
       </form>
     </div>
 
-    <div class="card">
+    <div class="card panel" data-panel-box="staff">
       <h2 class="section-title">Candidatura Staff</h2>
-      <p class="desc">Compila il modulo per entrare nello Staff di Minecraft Studios e controlla l'esito dei Founder.</p>
-      <form id="form-staff" data-type="Candidatura Staff">
+      <p class="desc">Compila il modulo per entrare nello Staff di Minecraft Studios.</p>
+      <form data-type="Candidatura Staff">
         <input type="text" name="ruolo" placeholder="Ruolo richiesto (es. Builder, Helper, Configurator)" required />
-        <input type="text" name="eta" placeholder="Età e disponibilità oraria" required />
-        <textarea name="motivo" placeholder="Perché dovremmo sceglierti?" required></textarea>
-        <button type="submit" class="btn-primary">Invia Candidatura</button>
-      </form>
-    </div>
-
-    <div class="card">
-      <h2 class="section-title">Recensiona Staff</h2>
-      <p class="desc">Lascia un feedback sul supporto o sul lavoro svolto dal team.</p>
-      <form id="form-review" data-type="Recensione Staff">
-        <input type="text" name="staffer" placeholder="Nome dello staffer o del team" required />
-        <select name="voto">
-          <option value="⭐⭐⭐⭐⭐ (5/5)">5/5 Stelle</option>
-          <option value="⭐⭐⭐⭐ (4/5)">4/5 Stelle</option>
-          <option value="⭐⭐⭐ (3/5)">3/5 Stelle</option>
-          <option value="⭐⭐ (2/5)">2/5 Stelle</option>
-          <option value="⭐ (1/5)">1/5 Stelle</option>
-        </select>
-        <textarea name="commento" placeholder="Commento..." required></textarea>
-        <button type="submit" class="btn-primary">Invia Recensione</button>
-      </form>
-    </div>
-
-    <div class="card">
-      <h2 class="section-title">Metti Codice</h2>
-      <p class="desc">Inserisci un codice cliente, evento o promozionale.</p>
-      <form id="form-code" data-type="Riscatto Codice">
-        <input type="text" name="codice" placeholder="Codice..." required />
-        <button type="submit" class="btn-primary">Riscatta</button>
-      </form>
-    </div>
-
-    <div id="globalStatus" class="status"></div>
-  </div>
-
-  <script>
-    const DISCORD_CLIENT_ID = "1586717486194233537";
-    const REDIRECT_URI = encodeURIComponent(window.location.origin + window.location.pathname);
-    const WEBHOOK_URL = "https://discord.com/api/webhooks/1577734212188897462/ZOvoySZ2P84DPT3pU-Q0Kj-9sxsEVymgBD8gY4TtozxZMZOhd95wPdhCFQCxkJ6nqlvO";
-
-    document.getElementById("discordLogin").addEventListener("click", () => {
-      const authUrl = `https://discord.com/oauth2/authorize?client_id=${DISCORD_CLIENT_ID}&response_type=token&redirect_uri=${REDIRECT_URI}&scope=identify`;
-      window.location.href = authUrl;
-    });
-
-    const hash = new URLSearchParams(window.location.hash.slice(1));
-    const token = hash.get("access_token");
-    let discordUser = "Ospite";
-
-    if (token) {
-      fetch("https://discord.com/api/users/@me", {
-        headers: { Authorization: `Bearer ${token}` }
-      })
-        .then(r => r.ok ? r.json() : null)
-        .then(user => {
-          if (user) {
-            discordUser = `${user.username} (${user.id})`;
-            document.getElementById("userInfo").textContent = `Connesso come: ${discordUser}`;
-          }
-        })
-        .catch(() => {});
-    }
-
-    document.querySelectorAll(".nav button").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const target = btn.dataset.target;
-        document.querySelectorAll("form").forEach(f => f.classList.remove("active"));
-        if (target !== "home") {
-          const form = document.getElementById(`form-${target}`);
-          form.classList.add("active");
-          form.scrollIntoView({ behavior: "smooth", block: "center" });
-        }
-      });
-    });
-
-    document.querySelectorAll("form").forEach(form => {
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const statusEl = document.getElementById("globalStatus");
-
-        const data = Object.fromEntries(new FormData(form).entries());
-        const fields = Object.entries(data).map(([k, v]) => ({ name: k, value: String(v).slice(0, 1024), inline: false }));
-
-        const payload = {
-          embeds: [{
-            title: `Area Clienti Minecraft Studios — ${form.dataset.type}`,
-            color: 0xb84dff,
-            fields,
-            footer: { text: `Utente: ${discordUser}` },
-            timestamp: new Date().toISOString()
-          }]
-        };
-
-        try {
-          const res = await fetch(WEBHOOK_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-          if (!res.ok) throw new Error("Errore HTTP " + res.status);
-          form.reset();
-          statusEl.textContent = "Inviato correttamente su Discord!";
-        } catch (err) {
-          statusEl.textContent = "Errore durante l'invio: " + err.message;
-        }
-      });
-    });
-  </script>
-</body>
-</html>
+        <input type="text" name
